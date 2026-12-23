@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>FocusFlow</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app" aria-labelledby="app-title">
+      <header class="app-header">
+        <div class="brand-mark" aria-hidden="true">F</div>
+        <div>
+          <h1 id="app-title">FocusFlow</h1>
+          <p class="tagline">Make time for what matters.</p>
+        </div>
+        <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+      </header>
+
+      <section class="timer-section" aria-label="Pomodoro timer">
+        <div class="timer-ring" id="timer-ring">
+          <div class="timer-face">
+            <p class="session-label" id="session-label">Focus Time</p>
+            <p class="time-display" id="time-display" role="timer" aria-live="off">25:00</p>
+            <p class="timer-state" id="timer-state">Ready when you are</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="mode-switch" role="group" aria-label="Choose a session">
+        <button class="mode-button is-active" id="focus-mode" type="button" data-mode="focus" aria-pressed="true">
+          <span class="mode-dot focus-dot" aria-hidden="true"></span>
+          Focus
+        </button>
+        <button class="mode-button" id="break-mode" type="button" data-mode="break" aria-pressed="false">
+          <span class="mode-dot break-dot" aria-hidden="true"></span>
+          Short Break
+        </button>
+      </div>
+
+      <div class="controls" role="group" aria-label="Timer controls">
+        <button class="primary-button" id="start-button" type="button">Start focus</button>
+        <button class="secondary-button" id="pause-button" type="button" disabled>Pause</button>
+        <button class="reset-button" id="reset-button" type="button" aria-label="Reset timer" title="Reset timer">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M3.5 12a8.5 8.5 0 1 0 2.49-6.01L3.5 8.5" />
+            <path d="M3.5 3.5v5h5" />
+          </svg>
+        </button>
+      </div>
+
+      <footer class="app-footer">
+        <span id="session-count">Ready for your first session</span>
+        <span class="duration-note">25 min focus · 5 min break</span>
+      </footer>
+      <p class="error-message" id="error-message" role="alert" hidden></p>
+    </main>
+    <script src="popup.js" defer></script>
+  </body>
+</html>
